@@ -1,0 +1,30 @@
+* NGSPICE file created from inv1_magic.ext - technology: sky130A
+
+.subckt inv1_magic Vdd Vss in out
+X0 out in Vss Vss sky130_fd_pr__nfet_01v8 ad=0.1428 pd=1.52 as=0.126 ps=1.44 w=0.42 l=0.15
+X1 out in Vdd Vdd sky130_fd_pr__pfet_01v8 ad=0.483 pd=3.02 as=0.315 ps=2.7 w=1.05 l=0.15
+.ends
+
+* 1.) Load sky130 library
+.lib /usr/local/share/pdk/sky130A/libs.tech/ngspice/sky130.lib.spice tt
+
+* 2.) Instance our circuit
+Xinv1 Vdd Vss in out inv1_magic
+
+* 3.) Sources
+Vvdd Vdd 0 1.8
+Vvss Vss 0 0
+
+* 4.) Input Pulse
+Vin in 0 PULSE(0 1.8 2n 100p 100p 10n 20n)
+
+* 5.) Transient Analysis
+.tran 100p 40n
+
+* 6.) Run simulation
+.control
+  run
+  plot v(in) v(out)+2
+.endc
+
+.end

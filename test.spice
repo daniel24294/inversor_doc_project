@@ -1,0 +1,7 @@
+** sch_path: /home/vboxuser/eda_tools/projects/test_sky/test.sch
+.subckt test net1 net2 net3 vss
+
+V1 net2 0 PULSE(0 1.8 0 100p 100p 5n 10n)
+V2 net1 0 1.8
+x1 net1 net2 net3 0 invCMOS
+.ends

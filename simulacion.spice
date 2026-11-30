@@ -1,0 +1,19 @@
+* SIMULACION INVERSOR CMOS SKY130
+
+.lib "/usr/local/share/pdk/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+
+.include "invCMOS.spice"
+.include "test.spice"
+
+* Circuito principal
+XTEST net1 Vi Vo 0 test
+
+* Analisis transitorio
+.tran 10p 20n
+
+.control
+run
+plot v(Vi) v(Vo)
+.endc
+
+.end

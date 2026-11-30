@@ -1,0 +1,41 @@
+* ANALISIS DC - INVERSOR CMOS SKY130
+
+.lib "/usr/local/share/pdk/sky130A/libs.tech/ngspice/sky130.lib.spice" tt
+
+.include "invCMOS.spice"
+
+* Alimentacion
+VDD vdd 0 DC 1.8
+
+* Entrada variable
+VIN in 0 DC 0
+.control
+
+dc VIN 0 1.8 0.01
+
+let ganancia = deriv(v(out))
+let referencia = 0*ganancia-1
+
+write dc_pendiente.raw v(in) v(out) ganancia referencia
+
+plot v(out) vs v(in)
+
+.endc
+* Inversor CMOS
+XINV vdd in out 0 invCMOS
+
+.control
+
+* Barrido DC de 0 a 1.8 V
+dc VIN 0 1.8 0.01
+
+* Guardar resultados
+write dc_transfer.raw v(in) v(out)
+
+* Graficar transferencia
+plot v(out) vs v(in)
+
+.endc
+
+.end
+

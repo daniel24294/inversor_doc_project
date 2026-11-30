@@ -1,0 +1,4 @@
+** Archivo que usaremos para lvs
+.include inv1_magic.spice.lvs
+Xinv in out vss! vdd! inv1_magic
+.end
